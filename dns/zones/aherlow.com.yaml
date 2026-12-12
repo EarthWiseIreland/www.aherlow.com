@@ -1,0 +1,36 @@
+---
+# Desired state for aherlow.com.
+# Mirrors live Blacknight DNS records (captured 12 Dec 2026).
+# Update apex A and www CNAME to GitHub Pages when cutting over from Netlify.
+
+'':
+  - ttl: 3600
+    type: A
+    values:
+      - 75.2.60.5
+  - ttl: 3600
+    type: MX
+    values:
+      - exchange: aspmx.l.google.com.
+        preference: 1
+      - exchange: alt1.aspmx.l.google.com.
+        preference: 5
+      - exchange: alt2.aspmx.l.google.com.
+        preference: 5
+      - exchange: alt3.aspmx.l.google.com.
+        preference: 10
+      - exchange: alt4.aspmx.l.google.com.
+        preference: 10
+  - ttl: 3600
+    type: TXT
+    values:
+      - v=spf1 a include:spf.blacknight.ie ~all
+'webmail':
+  ttl: 3600
+  type: A
+  values:
+    - 78.153.212.132
+www:
+  ttl: 3600
+  type: CNAME
+  value: aherlow-failte.netlify.app.
