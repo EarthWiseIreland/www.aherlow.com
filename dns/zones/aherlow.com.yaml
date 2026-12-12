@@ -1,13 +1,16 @@
 ---
 # Desired state for aherlow.com.
-# Mirrors live Blacknight DNS records (captured 12 Dec 2026).
-# Update apex A and www CNAME to GitHub Pages when cutting over from Netlify.
+# Website: apex and www point at GitHub Pages (prepared for cutover from Netlify).
+# Email records (Google Workspace MX, SPF, webmail) preserved from Blacknight DNS.
 
 '':
-  - ttl: 3600
+  - ttl: 300
     type: A
     values:
-      - 75.2.60.5
+      - 185.199.108.153
+      - 185.199.109.153
+      - 185.199.110.153
+      - 185.199.111.153
   - ttl: 3600
     type: MX
     values:
@@ -30,7 +33,7 @@
   type: A
   values:
     - 78.153.212.132
-www:
-  ttl: 3600
+'www':
+  ttl: 300
   type: CNAME
-  value: aherlow-failte.netlify.app.
+  value: earthwiseireland.github.io.
